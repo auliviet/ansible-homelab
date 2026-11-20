@@ -1,0 +1,38 @@
+# Set up Caddy as the reverse proxy on Debian servers.
+# Note:
+# Caddyfile is picked by the server's inventory name:
+#   inventory/caddy/<inventory_hostname>.Caddyfile
+#   A server without its own Caddyfile will fail.
+
+- name: Install Caddy
+  ansible.builtin.apt:
+    name: caddy
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+  become: true
+
+- name: Install the server Caddyfile
+  ansible.builtin.copy:
+    src: "{{ inventory_dir }}/caddy/{{ inventory_hostname }}.Caddyfile"
+    dest: /etc/caddy/Caddyfile
+    owner: root
+    group: root
+    mode: "0644"
+    validate: caddy validate --config %s --adapter caddyfile
+  become: true
+  register: caddy_caddyfile
+
+- name: Enable Caddy at boot
+  ansible.builtin.systemd:
+    name: caddy
+    enabled: true
+    state: started
+  become: true
+
+- name: Reload Caddy if the Caddyfile has changed
+  ansible.builtin.systemd:
+    name: caddy
+    state: reloaded
+  become: true
+  when: caddy_caddyfile is changed

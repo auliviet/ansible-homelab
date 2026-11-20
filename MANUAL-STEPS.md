@@ -42,10 +42,11 @@ On a fresh MacOS install, follow this order.
 
 Two secrets are encrypted in ansible-vault (`inventory/groupvars/all/vault.yml`). Both must exist before `configure-servers.yml` can run.
 
-| Variable                   | Content                  | Used by                                           |
-| -------------------------- | ------------------------ | ------------------------------------------------- |
-| `vault-user-password`      | Plain text password      | `ansible_become_password` so Ansible can use sudo |
-| `vault-user-password-hash` | SHA-512 hash of password | `use_password_hash` to create a new user          |
+| Variable                    | Content                  | Used by                                           |
+| --------------------------- | ------------------------ | ------------------------------------------------- |
+| `vault_user_password`       | Plain text password      | `ansible_become_password` so Ansible can use sudo |
+| `vault_user_password_hash`  | SHA-512 hash of password | `use_password_hash` to create a new user          |
+| `vault_nginx_certbot_email` | Email address            | `nginx_certbot_email` to send email alerts        |
 
 **On a fresh Mac, these should already exist.**
 `vault.yml` is tracked in the repo and encrypted. Once the vault password is in the keychain, both variables are accessible with:
@@ -91,6 +92,8 @@ Run `patch-mac.yml` roughly once a month. It upgrades Homebrew formulae and App 
 
 ## Debian servers
 
+Deploying, publishing and removing apps: see "Apps" in README.
+
 ### First boot
 
 Note: Ansible needs _some_ user it can log in as with a SSH key. After the first run, the `common` role creates a user, as defined in `group_vars/all`.
@@ -104,7 +107,9 @@ Note: Ansible needs _some_ user it can log in as with a SSH key. After the first
   ```
 
 - [ ] Before applying `hardening` role, open an SSH connection with the provided user.
-- [ ] Test the new username defined in `group_vars/all` can be used to connect via ssh: `ssh $USERNAME@$HOSTNAME` and `sudo whoami`
+- [ ] Test the new username defined in `group_vars/all` can be used to connect via ssh: `ssh $USERNAME@$HOSTNAME` and `sudo whoami`.
+- [ ] Before the first run, check that nothing uses ports 80 and 443: `sudo ss -ltnp | grep -E ":(80|443)"`
+- [ ] After the firs run, check from the Mac that docker works: `docker -H ssh://<server> ps`.
 
 ### Patching
 
@@ -112,7 +117,8 @@ Run `patch-servers.yml` roughly once a month. It install lastest packages and re
 After each upgrade:
 
 - [ ] Check that SSH is working
-- [ ] Check that the app installed are accessible
+- [ ] Check Docker and Caddy are running `systemctl is-active docker caddy`
+- [ ] Check that the app installed are accessible: `curl -I https://<domain>`
 
 ## Secrets to keep in the password manager
 

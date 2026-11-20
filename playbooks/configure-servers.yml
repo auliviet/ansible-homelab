@@ -1,12 +1,18 @@
 # Configure Debian servers
 # Always target one host and dry run first:
-#   ansible-playbook playbooks/servers.yml --limit [hostname] --check --diff
+#   ansible-playbook playbooks/configure-servers.yml --limit [hostname] --check --diff
 
 - name: Apply the common and hardening roles to all servers
   hosts: servers
   roles:
     - common
     - hardening
+
+- name: Enable web servers with Docker and Caddy
+  hosts: servers
+  roles:
+    - docker
+    - caddy
 
 - name: Apply the dotfiles role to all servers
   hosts: servers
