@@ -42,11 +42,11 @@ On a fresh MacOS install, follow this order.
 
 Two secrets are encrypted in ansible-vault (`inventory/groupvars/all/vault.yml`). Both must exist before `configure-servers.yml` can run.
 
-| Variable                    | Content                  | Used by                                           |
-| --------------------------- | ------------------------ | ------------------------------------------------- |
-| `vault_user_password`       | Plain text password      | `ansible_become_password` so Ansible can use sudo |
-| `vault_user_password_hash`  | SHA-512 hash of password | `use_password_hash` to create a new user          |
-| `vault_nginx_certbot_email` | Email address            | `nginx_certbot_email` to send email alerts        |
+| Variable                   | Content                  | Used by                                                      |
+| -------------------------- | ------------------------ | ------------------------------------------------------------ |
+| `vault_mac_sudo_password`  | Plain text password      | `ansible_become_password` on Mac so Ansible can use sudo     |
+| `vault_user_password`      | Plain text password      | `ansible_become_password` on Servers so Ansible can use sudo |
+| `vault_user_password_hash` | SHA-512 hash of password | `use_password_hash` to create a new user on Debian servers   |
 
 **On a fresh Mac, these should already exist.**
 `vault.yml` is tracked in the repo and encrypted. Once the vault password is in the keychain, both variables are accessible with:

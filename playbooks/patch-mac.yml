@@ -12,6 +12,12 @@
         upgrade_options:
           - formula
 
+    - name: Upgrade Homebrew casks
+      community.general.homebrew_cask:
+        upgrade_all: true
+        sudo_password: "{{ ansible_become_password }}"
+
     - name: Upgrade App Store apps
       community.general.mas:
         upgrade_all: true
+      become: true

@@ -15,11 +15,13 @@
     state: present
 
 - name: Install Homebrew casks
-  community.general.homebrew:
+  community.general.homebrew_cask:
     name: "{{ mac_homebrew_casks }}"
     state: present
+    sudo_password: "{{ ansible_become_password }}"
 
 - name: Install the Mac App Store apps
   community.general.mas:
     id: "{{ mac_app_store_apps }}"
     state: present
+  become: true
