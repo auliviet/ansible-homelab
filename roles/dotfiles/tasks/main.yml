@@ -18,14 +18,14 @@
 
 - name: Check wich dotfiles already exist in the home directory
   ansible.builtin.stat:
-    path: "{{ dotfiles_home }}/ {{ item }}"
+    path: "{{ dotfiles_home }}/{{ item }}"
     follow: false
   loop: "{{ dotfiles_links }}"
   register: dotfiles_existing
 
 - name: Backup existing dotfiles that are not symlinks
   ansible.builtin.command:
-    cmd: mv "{{ dotfiles_home }}/{{ item.tem }}" "{{ dotfiles_home }}/{{ item.item }}.old"
+    cmd: mv "{{ dotfiles_home }}/{{ item.item }}" "{{ dotfiles_home }}/{{ item.item }}.old"
     creates: "{{ dotfiles_home }}/{{ item.item }}.old"
   loop: "{{ dotfiles_existing.results }}"
   when: item.stat.exists and not item.stat.islnk
