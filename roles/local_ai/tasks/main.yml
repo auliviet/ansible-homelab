@@ -1,0 +1,43 @@
+- name: Install Ollam and Pi Code
+  community.general.homebrew:
+    name: "{{ local_ai_packages }}"
+    state: present
+
+- name: Start Ollama and login
+  community.general.homebrew_services:
+    name: ollama
+    state: present
+
+- name: Wait for Ollama to accept connections
+  ansible.builtin.wait_for:
+    host: 127.0.0.1
+    port: 11434
+    timeout: 60
+
+- name: Pull the model
+  ansible.builtin.command:
+    argv:
+      - ollama
+      - pull
+      - "{{ local_ai_model }}"
+  changed_when: false
+  async: 7200
+  poll: 30
+
+- name: Create the Pi configuration directory
+  ansible.builtin.file:
+    path: "{{ local_ai_pi_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Configure Pi to use the local Ollama model
+  ansible.builtin.template:
+    src: models.json.j2
+    dest: "{{ local_ai_pi_dir }}/models.json"
+    mode: "0644"
+
+- name: Write Pi defaults
+  ansible.builtin.template:
+    src: settings.json.j2
+    dest: "{{ local_ai_pi_dir }}/settings.json"
+    mode: "0644"

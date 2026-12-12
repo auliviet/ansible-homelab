@@ -67,3 +67,18 @@ macos_defaults_finder:
       type: string,
       value: clmv,
     }
+
+local_ai_packages:
+  - ollama
+  - pi-coding-agent
+# If `ollama ps` shows less than 100% GPU, or it is slow, switch to:
+#   `qwen3.6:35b-a3b`
+#   `qwen4:35b-a3b` target but requires more memory than available
+local_ai_model: qwen3.6:35b-a3b
+local_ai_context_window: 32768
+local_ai_pi_dir: "{{ dotfiles_home }}/.pi/agent"
+local_ai_pi_tools:
+  - read
+  - grep
+  - find
+  - ls

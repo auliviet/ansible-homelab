@@ -1,0 +1,17 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "ollama": {
+      "baseUrl": "http://localhost:11434/v1",
+      "api": "openai-completions",
+      "apiKey": "ollama",
+      "models": [
+        { 
+          "id": "{{ local_ai_model }}",
+          "name": "{{ local_ai_model }} (local)",
+          "contextWindow": {{ local_ai_context_window }}
+        }
+      ]
+    }
+  }
+}

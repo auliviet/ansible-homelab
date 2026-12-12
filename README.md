@@ -49,6 +49,7 @@ roles/
   docker/               # Docker engine and compose for web servers
   dotfiles/             # Dotfiles, preferences and configs
   hardening/            # Security settings
+  local_ai/             # Ollama and Pi Code for self-hosted AI
   macos_apps/           # Apps for MacOs
   macos_defaults/       # Default settings for MacOS
 services/               # Third-party services managed via Docker Compose. Not deployed via Ansible

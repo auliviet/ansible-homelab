@@ -79,6 +79,35 @@ To create them from scratch (new vault or new server password):
 - [ ] Open a new terminal window so the dotfiles take effect.
 - [ ] After the first run of `configure-mac.yml`, open iTerm > Settings > Profiles. Select the `Dotfiles` profile and set as default.
 
+### Local AI
+
+Ansible installs Ollama and Pi, pulls the model and confiures Pi Code.
+The first runs takes some time to download the mode (> 30gb), so leve the Mac awake.
+
+- [ ] Check the Ollama version. Qwen 4 needs 0.40.21 or newer:
+  ```bash
+  ollama --version
+  ```
+  If it is older, force the upgrade and restart the service:
+  ```bash
+  brew upgrade ollama
+  brew services restart ollama
+  ```
+- [ ] After downloading the model, check if it fits in memory:
+  ```bash
+  ollama run qwen4:35b-a3b "Say hello" --kepalive
+  ollama ps
+  ```
+  `PROCESSOR` must show `100% GPU`. If it shows a CPU/GPU split, or the answer is slow,
+  set `local_ai_model: qwen3.6:35b-a3b` in `inventory/group_vars/mac.yml` and run the playbook again.
+- [ ] Open Pi in any folder and check it starts on the local model:
+  ```bash
+  pi
+  ```
+- [ ] Ask it to read a file.
+- [ ] Ask it to edit a file and verify it refuses. Only `read`, `grep`, `find` and `ls` are enabled.
+      To allow writing for one session: `pi --tools read,grep,find,ls,write`.
+
 ### Patching
 
 Run `patch-mac.yml` roughly once a month. It upgrades Homebrew formulae and App Store apps.
